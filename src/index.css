@@ -1,5 +1,4 @@
 /* Hallmark · genre: atmospheric · theme: brand · built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · reworded "onClick={() => openDemoModal(" and "onClick={() => { setMobileMenuOpen(false); openDemoModal(" · Portuguese dialog strings repaired, with the original actions preserved */
 @import "tailwindcss";
 
 @theme {
@@ -89,11 +88,10 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .service-row > :last-child { align-self: start; }
 
 .gallery-card { min-width: 0; border-bottom: 1px solid var(--rule); }
-.gallery-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.gallery-card figcaption { padding-block: 2.25rem .375rem; }
+.example-image { position: relative; aspect-ratio: 1; overflow: clip; }
+.example-image img { position: absolute; width: 300%; max-width: none; height: 100%; }
+.gallery-card figcaption { padding-block: 1rem 1.25rem; }
 
-.demo-dialog { margin: auto; width: min(28rem, calc(100% - 2rem)); }
-.demo-dialog::backdrop { background: var(--color-zinc-950); opacity: .84; }
 
 @media (min-width: 64rem) {
   .hero-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
