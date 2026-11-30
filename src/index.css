@@ -1,1 +1,105 @@
+/* Hallmark · genre: atmospheric · theme: brand · built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · reworded "onClick={() => openDemoModal(" and "onClick={() => { setMobileMenuOpen(false); openDemoModal(" · Portuguese dialog strings repaired, with the original actions preserved */
 @import "tailwindcss";
+
+@theme {
+  --color-brand: #ff007f;
+  --color-brand-hover: #e00070;
+  --color-surface: #0d0d0f;
+  --color-focus: #facc15;
+}
+
+:root {
+  --ink: var(--color-surface);
+  --paper: var(--color-zinc-100);
+  --rule: var(--color-zinc-700);
+  --muted: var(--color-zinc-400);
+  --heading-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 6rem; }
+
+h1, h2, h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+main h2 { font-size: var(--heading-size); line-height: 1.08; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+button:active { opacity: .82; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+
+.hero { border-bottom: 1px solid var(--rule); }
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.hero-copy { display: grid; gap: 1.5rem; }
+.hero-copy h1 {
+  max-width: 11ch;
+  font-size: clamp(2.65rem, 6.6vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+.hero-copy p { max-width: 43ch; color: var(--muted); font-size: 1.125rem; }
+.hero-brand { border-block: 1px solid var(--rule); padding-block: 1.25rem; }
+.hero-brand img { display: block; width: 100%; max-height: 17rem; object-fit: contain; }
+.hero-brand figcaption { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+
+.action svg { flex-shrink: 0; }
+.action-primary { color: var(--ink); background-color: var(--color-brand); }
+.action-primary:hover { background-color: var(--paper); }
+.action-secondary { color: var(--paper); border-color: var(--rule); }
+.action-secondary:hover { border-color: var(--paper); }
+
+.service-list { border-top: 1px solid var(--rule); }
+.service-row {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.service-title { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; font-size: 1.25rem; font-weight: 600; }
+.service-title svg { width: 1.25rem; flex-shrink: 0; color: var(--color-brand); }
+.service-row p { margin-bottom: 0; }
+.service-row > :last-child { align-self: start; }
+
+.gallery-card { min-width: 0; border-bottom: 1px solid var(--rule); }
+.gallery-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.gallery-card figcaption { padding-block: 2.25rem .375rem; }
+
+.demo-dialog { margin: auto; width: min(28rem, calc(100% - 2rem)); }
+.demo-dialog::backdrop { background: var(--color-zinc-950); opacity: .84; }
+
+@media (min-width: 64rem) {
+  .hero-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .service-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
