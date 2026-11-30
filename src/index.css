@@ -1,1 +1,9 @@
 @import "tailwindcss";
+@theme { --color-brand: #ff007f; --color-brand-hover: #e00070; --color-surface: #0d0d0f; --color-focus: #facc15; }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+html { scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
